@@ -1,4 +1,4 @@
-import 'package:evidenceprotection/login.dart' hide dio;
+import 'package:evidenceprotection/login.dart';
 import 'package:evidenceprotection/register.dart';
 import 'package:flutter/material.dart';
 

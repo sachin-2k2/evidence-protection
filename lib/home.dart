@@ -1,5 +1,6 @@
 import 'package:evidenceprotection/Collectevidence.dart';
 import 'package:evidenceprotection/assigned%20crimes.dart';
+import 'package:evidenceprotection/crimeupload.dart';
 import 'package:evidenceprotection/login.dart';
 import 'package:evidenceprotection/managecrime.dart';
 import 'package:evidenceprotection/view_profile.dart';
@@ -39,7 +40,7 @@ class HomePage extends StatelessWidget {
                   ),
                   const SizedBox(height: 20),
                   const Text(
-                    "Evidence Protection",
+                    "EviProtect",
                     style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.w700,
@@ -49,66 +50,84 @@ class HomePage extends StatelessWidget {
                   const SizedBox(height: 8),
                   Text(
                     "Investigator Dashboard",
-                    style: TextStyle(fontSize: 14, color: Colors.grey.shade400),
+                    style: TextStyle(fontSize: 14, color: Colors.grey),
                   ),
                 ],
               ),
             ),
 
-            // Dashboard Cards
+            // Dashboard Cards (FIXED OVERFLOW)
             Expanded(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 24),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    // Profile Card
-                    _dashboardCard(
-                      icon: Icons.person_outline,
-                      title: "Profile",
-                      description: "View your profile details",
-                      iconColor: const Color(0xFFBB86FC),
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (_) => ViewProfilePage()),
-                        );
-                      },
-                    ),
-                    const SizedBox(height: 20),
+              child: SingleChildScrollView(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      _dashboardCard(
+                        icon: Icons.person_outline,
+                        title: "Profile",
+                        description: "View your profile details",
+                        iconColor: const Color(0xFFBB86FC),
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => ViewProfilePage(),
+                            ),
+                          );
+                        },
+                      ),
+                      const SizedBox(height: 20),
 
-                    // Manage Crimes Card
-                    _dashboardCard(
-                      icon: Icons.assignment_outlined,
-                      title: "Manage Crimes",
-                      description: "Handle crime case details",
-                      iconColor: const Color(0xFF03DAC6),
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => AssignedEvidence(),
-                          ),
-                        );
-                      },
-                    ),
-                    const SizedBox(height: 20),
+                      _dashboardCard(
+                        icon: Icons.add_box_rounded,
+                        title: "Add Crime",
+                        description: "Add your crime deatils",
+                        iconColor: const Color( 0xFFBB86FC),
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => UploadCrimePage(),
+                            ),
+                          );
+                        },
+                      ),
+                      const SizedBox(height: 20),
 
-                    _dashboardCard(
-                      icon: Icons.assignment_outlined,
-                      title: "View Evidence",
-                      description: "Handle crime evidence details",
-                      iconColor: const Color(0xFF03DAC6),
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => ManageCrimeDetails(),
-                          ),
-                        );
-                      },
-                    ),
-                  ],
+                      _dashboardCard(
+                        icon: Icons.assignment_outlined,
+                        title: "Manage Crimes",
+                        description: "Handle crime case details",
+                        iconColor: const Color(0xFF03DAC6),
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => AssignedEvidence(),
+                            ),
+                          );
+                        },
+                      ),
+                      const SizedBox(height: 20),
+
+                      _dashboardCard(
+                        icon: Icons.assignment_outlined,
+                        title: "View Evidence",
+                        description: "Handle crime evidence details",
+                        iconColor: const Color(0xFF03DAC6),
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => ManageCrimeDetails(),
+                            ),
+                          );
+                        },
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -180,14 +199,14 @@ class HomePage extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     description,
-                    style: TextStyle(fontSize: 13, color: Colors.grey.shade400),
+                    style: TextStyle(fontSize: 13, color: Colors.grey),
                   ),
                 ],
               ),
             ),
             Icon(
               Icons.arrow_forward_ios_rounded,
-              color: Colors.grey.shade600,
+              color: Colors.grey,
               size: 18,
             ),
           ],
@@ -242,10 +261,11 @@ class HomePage extends StatelessWidget {
                     child: ElevatedButton(
                       onPressed: () {
                         Navigator.pop(context);
-                        // TODO: Clear token/session
                         Navigator.pushReplacement(
                           context,
-                          MaterialPageRoute(builder: (context) => LoginPage()),
+                          MaterialPageRoute(
+                            builder: (context) => LoginPage(),
+                          ),
                         );
                       },
                       style: ElevatedButton.styleFrom(

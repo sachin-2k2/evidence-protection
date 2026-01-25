@@ -1,3 +1,4 @@
+import 'package:evidenceprotection/crimeupload.dart';
 import 'package:evidenceprotection/login.dart';
 import 'package:evidenceprotection/register.dart';
 import 'package:evidenceprotection/view_profile.dart';
@@ -34,7 +35,7 @@ class MyApp extends StatelessWidget {
         // tested with just a hot reload.
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: LoginPage()
+      home: LoginPage(),
     );
   }
 }

@@ -1,3 +1,4 @@
+import 'package:evidenceprotection/forgottpass.dart';
 import 'package:evidenceprotection/home.dart';
 import 'package:evidenceprotection/register.dart';
 import 'package:flutter/material.dart';
@@ -127,7 +128,7 @@ class _LoginPageState extends State<LoginPage> {
                     ),
                     const SizedBox(height: 32),
                     const Text(
-                      "Evidence Protection",
+                      "EviProtect",
                       style: TextStyle(
                         fontSize: 32,
                         fontWeight: FontWeight.bold,
@@ -271,7 +272,14 @@ class _LoginPageState extends State<LoginPage> {
                         Align(
                           alignment: Alignment.centerRight,
                           child: TextButton(
-                            onPressed: () {},
+                            onPressed: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => ForgotPasswordPage(),
+                                ),
+                              );
+                            },
                             child: Text(
                               "Forgot Password?",
                               style: TextStyle(color: Colors.blue.shade400),
